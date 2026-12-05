@@ -1,20 +1,10 @@
 # Newsroom.AI
 
-**A fact-checked, cross-asset research pipeline for portfolio managers, built as a single LLM prompt.**
+When a stock moves sharply, I want to know how unusual the move was and which news was public at the time. Those are separate questions. Newsroom.AI is the prompt I use to put the price history, dated reporting and upcoming catalysts in the same market brief.
 
-Newsroom.AI turns any web-enabled LLM (Claude, ChatGPT, Perplexity, AInvest, …) into *NEWSROOM-PM*: a five-desk research newsroom that verifies every fact against independent sources and writes a **Desk Brief** answering five investor questions:
+The full brief covers six asset classes, a calendar of market-moving events, emerging markets and recent PE/VC deals. For a funding round, it asks what the company sells and how it makes money. For a stock or ETF, it flags a return at least three standard deviations from its own history by default. It closes with a look at crowded trades and risks the market may be overlooking.
 
-1. **What is happening in global financial markets?** — fact-checked reports across six asset classes
-2. **What upcoming catalysts could move markets?** — a Catalyst Watch with verified vs. estimated dates, consensus, scenarios and importance
-3. **What is happening in emerging markets?** — an EM overview table, cross-market rankings and country intelligence
-4. **Who is raising PE/VC money, and how do those businesses make money?** — a deal tracker plus eight-question business-model profiles
-5. **Which stocks and ETFs are moving to a statistically extreme degree?** — a 3σ+ Z-score scanner with a transparent methodology, linked to news and catalysts
-
-Two contrarian sections close the brief to surface crowded trades and under-priced risks.
-
-Every number in the brief traces back to a numbered, source-labelled claim. Nothing is inferred, forecast, or filled in.
-
----
+Open the [prompt](prompts/NEWSROOM.md) in a web-enabled AI session. Try `go` for the full brief or `only: extremes` for the price scan. The scan needs code execution and price data. Each reported figure should lead back to a numbered claim you can check.
 
 ## Table of contents
 
@@ -35,15 +25,11 @@ Every number in the brief traces back to a numbered, source-labelled claim. Noth
 
 ## Why this exists
 
-LLMs are good at summarising news and bad at being trusted with it: they blend sources, drop qualifiers, round numbers, and present inference as fact. For an investment decision that is worse than useless.
+Two websites can carry the same wire story. If both repeat a number from one press release, the number still has only one source. That distinction shapes how the prompt handles evidence.
 
-NEWSROOM-PM attacks this with structure rather than hope:
+The Scout records one fact per claim, who reported it and what remains uncertain. Each story requires three opened pages and each key fact needs two independent sources or a warning. A 17-point check runs before the Strategist writes from the Scout’s Fact Packets. If the sources disagree, the brief records the conflict. If an asset class has no qualifying story, its slot stays empty.
 
-- **Separation of duties.** A *Scout* gathers facts; a *Strategist* writes the brief. The Strategist may only use what the Scout hands over, through a fixed "Fact Packet" format.
-- **Atomic, traceable claims.** One claim = one fact = one number, with a source label (`Confirmed by 2`, `Reported by X only`, `Claimed by Y`, `conflicting – see Gaps`). Every sentence in the brief cites the claim IDs it rests on.
-- **Hard verification gates.** Two independent sources per key fact, three pages opened per story, a strict independence rule (wire pickups count once), explicit handling of conflicting figures, and a seventeen-point checkpoint before handoff.
-- **Honest gaps.** If a class has no qualifying story, the pipeline says so instead of promoting filler. If a fact can't be confirmed, it is flagged, not stated.
-- **Contrarian by design.** The brief ends with *Reverse Trade* and *Ignored But Important Watch* sections, each item required to cite sourced positioning evidence.
+The closing *Reverse Trade* and *Ignored But Important Watch* sections ask for evidence of how investors are positioned before calling a trade crowded.
 
 ## How it works
 
@@ -157,7 +143,7 @@ The latest instruction always wins. During a `step through` pause, a vague reply
 
 ## Verification rules
 
-The rules that make the output trustworthy, in brief. The full specification is in [`prompts/NEWSROOM.md`](prompts/NEWSROOM.md).
+Check a brief against these rules. The full specification is in [`prompts/NEWSROOM.md`](prompts/NEWSROOM.md).
 
 | Rule | What it enforces |
 |---|---|
@@ -196,7 +182,7 @@ Full rules are steps M1–M13 in the prompt.
 
 ## Sample output
 
-Two briefs generated from the same prompt on the same day, so you can compare how different hosts handle the pipeline:
+Claude and ChatGPT ran the same earlier version of the prompt on November 1, 2026. Compare the claim IDs and sources in their briefs.
 
 | File | Host | Pages |
 |---|---|---|
